@@ -86,7 +86,7 @@
   new MutationObserver(candidates).observe($('kq'),{childList:true,subtree:true});candidates();
   function quizProgress(){
     const t=$('quiz-progress').textContent,match=t.match(/(\d+)\s*\/\s*(\d+)/);
-    const total=match?Number(match[2]):8,value=match?Number(match[1]):8;
+    const total=match?Number(match[2]):13,value=match?Number(match[1]):13;
     $('quiz-meter').setAttribute('aria-valuemax',String(total));
     $('quiz-meter').setAttribute('aria-valuenow',String(value));
     $('quiz-meter-fill').style.width=Math.min(100,value/total*100)+'%';

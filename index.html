@@ -4,7 +4,7 @@
 <!-- Trang chỉ được phép kết nối tới Cloudflare Worker của giáo viên (khi bật AI trực tuyến). Mọi địa chỉ khác đều bị chặn. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self' 'unsafe-inline';font-src 'self';img-src 'self' data: blob:;media-src blob: mediastream:;connect-src https://*.workers.dev;base-uri 'none';form-action 'none'">
 <title>Biệt đội AI: Chiếc túi khẩn cấp · V8</title>
-<link rel="stylesheet" href="giao-dien.css">
+<link rel="stylesheet" href="giao-dien.css?v=9">
 <link rel="preload" as="image" href="anh/bia.webp">
 </head><body>
 <header class="site-header"><div class="wrap"><div class="brand"><div class="brand-mark" aria-hidden="true"><span>AI</span><i></i></div><div class="brand-copy"><h1>Biệt đội AI<span class="brand-separator">:</span> <span>Chiếc túi khẩn cấp</span></h1><p>Học kỹ năng an toàn · Cùng bảo vệ cộng đồng</p></div></div>
@@ -64,7 +64,7 @@
  <div class="flow"><div><h3>Đầu vào</h3>Một bức ảnh từ camera.</div><div><h3>AI xử lý</h3>Đổi ảnh thành 1.280 con số, rồi tìm 5 ảnh đã dạy giống nhất.</div><div><h3>Đầu ra</h3>Tên đồ vật được nhiều phiếu nhất và mức chắc chắn.</div><div><h3>Khi nào sai?</h3>Ảnh tối, bị che, nền rối, hoặc đồ vật chưa từng được dạy.</div></div>
 </section>
 
-<section id="lu" role="tabpanel" aria-labelledby="tab-lu" hidden><div class="cols"><div class="scene-panel"><div class="scene-heading"><h2>Bản làng bên suối</h2><span id="quiz-progress" class="panel-tag">Tình huống 1/8</span></div><div id="quiz-meter" class="quiz-meter" role="progressbar" aria-label="Tiến độ tình huống" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1"><div id="quiz-meter-fill"></div></div><div class="sc">
+<section id="lu" role="tabpanel" aria-labelledby="tab-lu" hidden><div class="cols"><div class="scene-panel"><div class="scene-heading"><h2>Bản làng bên suối</h2><span id="quiz-progress" class="panel-tag">Tình huống 1/13</span></div><div id="quiz-meter" class="quiz-meter" role="progressbar" aria-label="Tiến độ tình huống" aria-valuemin="0" aria-valuemax="13" aria-valuenow="1"><div id="quiz-meter-fill"></div></div><div class="sc">
 <svg viewBox="0 0 600 440" role="img" aria-label="Bản làng bên suối, mực nước thay đổi theo câu trả lời">
 <path d="M0 190 90 90l80 70 90-120 110 130 80-70 150 120v220H0z" fill="#3d7f6a"/><path d="M0 260c120-60 240-40 330-20s180 0 270-40v240H0z" fill="#5fa055"/>
 <g stroke="#fff" stroke-width="3" opacity=".7"><path d="M60 20l-14 40M150 10l-14 40M240 30l-14 40M330 8l-14 40M420 28l-14 40M520 12l-14 40M560 80l-14 40M20 90l-14 40"/></g>
@@ -73,7 +73,7 @@
 <g id="wat"><path d="M0 372q38-16 75 0t75 0 75 0 75 0 75 0 75 0 75 0 75 0v400H0z" fill="#8a5a2b" opacity=".92"/><path d="M40 396h60M210 408h80M390 394h70M500 412h50" stroke="#c99a63" stroke-width="5" stroke-linecap="round"/></g>
 </svg></div><p class="scene-note">Mô phỏng học tập: mực nước chỉ minh họa kết quả trò chơi, không phải dự báo lũ.</p></div>
 <div class="pan" id="q" aria-live="polite"></div></div>
-<p class="sm">Đáp án được soạn sẵn theo hướng dẫn an toàn lũ lụt, lũ quét và sạt lở đất của UNICEF Việt Nam, có AI hỗ trợ soạn; AI không tự quyết định khi trang chạy. Khi có lũ thật, luôn nghe theo người lớn và thông báo của chính quyền. Cứu nạn: 112. Công an: 113. Cứu hỏa: 114. Cấp cứu: 115.</p></section>
+<p class="sm">Đáp án được soạn sẵn theo hướng dẫn an toàn lũ lụt, lũ quét và sạt lở đất của UNICEF Việt Nam và khuyến cáo của cơ quan chức năng, có AI hỗ trợ soạn; AI không tự quyết định khi trang chạy. Khi có lũ thật, luôn nghe theo người lớn và thông báo của chính quyền. Cứu nạn: 112. Công an: 113. Cứu hỏa: 114. Cấp cứu: 115.</p></section>
 
 <section id="nk" role="tabpanel" aria-labelledby="tab-nk" hidden><div class="pan journal-panel"><div class="panel-heading"><div><h2>Nhật ký thử nghiệm</h2><p>Mỗi lần quét, em xác nhận AI đoán đúng hay sai. Chỉ những lần học sinh xác nhận mới được ghi. Dùng đồ vật thật để thu thập minh chứng; không coi dữ liệu mẫu tổng hợp là kết quả thực tế.</p></div><span class="panel-tag">DỮ LIỆU THẬT</span></div>
 <div class="num" id="num"></div><div class="row"><button class="t" id="csv">Tải nhật ký (CSV)</button><button id="clr">Xóa nhật ký</button><span id="clra" class="row" hidden>Xóa hết? <button class="p" data-y>Xóa</button><button data-n>Giữ lại</button></span></div>
@@ -84,9 +84,9 @@
 <div class="cols journal-tables" style="margin-top:18px"><div class="sr"><h3>Các lần quét gần nhất</h3><table id="tl"></table></div><div class="sr"><h3>Đúng tên theo từng nhóm</h3><table id="ti"></table></div></div></div></section>
 <details class="du-an" id="du-an"><summary>Về dự án và khai báo nguồn</summary><dl id="du-an-ds"></dl></details><footer class="site-footer"><span>Biệt đội AI · Chiếc túi khẩn cấp · V8</span><span>Hình minh họa 3D do AI tạo. Ứng dụng giáo dục kỹ năng, không thay thế hướng dẫn của cơ quan chức năng.</span></footer></main>
 
-<div class="wrap" style="font-size:12px;color:#486762;text-align:center;padding:12px 12px 20px">AI trực tuyến (tùy chọn): Built with Llama · Cloudflare Workers AI</div><script src="thong-tin.js" defer></script>
-<script src="du-lieu-doi.js" defer></script>
-<script src="mau.js" defer></script>
-<script src="ung-dung.js" defer></script>
-<script src="giao-dien.js" defer></script>
+<div class="wrap" style="font-size:12px;color:#486762;text-align:center;padding:12px 12px 20px">AI trực tuyến (tùy chọn): Built with Llama · Cloudflare Workers AI</div><script src="thong-tin.js?v=9" defer></script>
+<script src="du-lieu-doi.js?v=9" defer></script>
+<script src="mau.js?v=9" defer></script>
+<script src="ung-dung.js?v=9" defer></script>
+<script src="giao-dien.js?v=9" defer></script>
 </body></html>
