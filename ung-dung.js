@@ -487,13 +487,32 @@ $('f3').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
 veLop();if(duLop()>=1&&seedReady)$('mgop').checked=true;
 
 /* ========== 8. VƯỢT LŨ ========== */
+/* Âm thanh đúng, sai: máy tự tạo nốt nhạc, không cần tệp âm thanh. Chỉ phát khi học sinh bấm trả lời. */
+let amBat=kho.doc('am',true)!==false,loa=null;
+function phat(dung){
+  if(!amBat)return;
+  try{
+    const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+    loa??=new A();if(loa.state!=='running')loa.resume();
+    // [tần số Hz, bắt đầu sau bao nhiêu giây, kéo dài bao nhiêu giây]
+    const not=dung?[[523,0,.16],[659,.12,.16],[784,.24,.34]]:[[330,0,.2],[262,.2,.36]];
+    for(const [f,sau,dai] of not){
+      const t=loa.currentTime+.03+sau,o=loa.createOscillator(),g=loa.createGain();
+      o.type=dung?'triangle':'sine';o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dai);
+      o.connect(g).connect(loa.destination);o.start(t);o.stop(t+dai+.03);
+    }
+  }catch(e){console.warn('Không phát được âm thanh',e)}
+}
+function veAm(){$('am-nut').textContent='Âm thanh: '+(amBat?'Bật':'Tắt');$('am-nut').setAttribute('aria-pressed',amBat)}
+$('am-nut').onclick=()=>{amBat=!amBat;kho.ghi('am',amBat);veAm();if(amBat)phat(true)};veAm();
 let cau=0,diem=0,muc=0;
 function nuoc(){$('wat').style.transform=`translateY(${-muc*26}px)`}
 function hoi(){const q=$('q');
   if(cau>=CAU.length){q.innerHTML=`<h2>Đúng ${diem}/${CAU.length} câu</h2><p>${diem===CAU.length?'Cả bản an toàn. Em hãy kể lại các quy tắc này cho em nhỏ và gia đình.':'Hãy chơi lại để nhớ những câu còn sai, rồi cùng gia đình bàn về lối đi an toàn và nơi gặp nhau.'}</p><button class="p" id="lai">Chơi lại</button>`;$('lai').onclick=()=>{cau=diem=muc=0;nuoc();hoi()};return}
   const c=CAU[cau],o=c.a.map((t,i)=>({t,i})).sort(()=>Math.random()-.5);
   q.innerHTML=`<p class="sm">Tình huống ${cau+1}/${CAU.length}</p><h2>${c.q}</h2>${o.map(x=>`<button class="op" data-i="${x.i}">${x.t}</button>`).join('')}<div id="gt"></div>`;
-  q.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const d=b.dataset.i==='0';if(d){diem++;muc=Math.max(0,muc-1)}else muc=Math.min(6,muc+2);nuoc();
+  q.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const d=b.dataset.i==='0';phat(d);if(d){diem++;muc=Math.max(0,muc-1)}else muc=Math.min(6,muc+2);nuoc();
     q.querySelectorAll('.op').forEach(z=>{z.disabled=true;if(z.dataset.i==='0')z.classList.add('r')});if(!d)b.classList.add('x');
     $('gt').innerHTML=`<p><b>${d?'Đúng rồi.':'Chưa đúng, nước dâng lên!'}</b> ${c.g}</p><button class="p" id="sau">${cau+1<CAU.length?'Tình huống tiếp theo':'Xem kết quả'}</button>`;$('sau').onclick=()=>{cau++;hoi()};$('sau').focus()})}
 hoi();
