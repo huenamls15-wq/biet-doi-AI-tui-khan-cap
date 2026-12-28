@@ -26,4 +26,4 @@ Trang web giúp học sinh tiểu học vùng mưa lũ nhận biết đồ vật
 Cần Cloudflare Worker riêng của giáo viên. Trang chỉ được phép kết nối tới địa chỉ `*.workers.dev`. **Không ghi mã truy cập vào mã nguồn hoặc GitHub.** Nếu muốn giám khảo dùng thử, tạo mã tạm thời, ghi trong hồ sơ dự thi và hủy sau khi chấm.
 
 ## Khai báo
-MobileNetV2 huấn luyện sẵn trên ImageNet; TensorFlow.js (Apache 2.0); phông Baloo 2 và Be Vietnam Pro (SIL OFL). Mã chương trình, hình 3D và 138 hình mẫu tổng hợp có sự hỗ trợ của công cụ AI.
+MobileNetV2 huấn luyện sẵn trên ImageNet; TensorFlow.js (Apache 2.0); phông Baloo 2 và Be Vietnam Pro (SIL OFL). Mã chương trình, hình 3D, 138 hình mẫu tổng hợp và phần soạn câu hỏi tình huống có sự hỗ trợ của công cụ AI.
